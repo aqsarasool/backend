@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS employees (
   joining_date DATE,
   department_id INT,
   manager_id INT,
-  role ENUM('admin','employee') NOT NULL DEFAULT 'employee',
+  role ENUM('admin','employee','reviewer') NOT NULL DEFAULT 'employee',
   status ENUM('pending','active','inactive') NOT NULL DEFAULT 'pending',
   employee_status ENUM('active','inactive') NOT NULL DEFAULT 'active',
   onboarding_status ENUM('not_started','in_progress','review','approved','rejected') NOT NULL DEFAULT 'not_started',

@@ -8,6 +8,7 @@ const employeeRoutes = require('./routes/employeeRoutes');
 const departmentRoutes = require('./routes/departmentRoutes');
 const onboardingRoutes = require('./routes/onboardingRoutes');
 const documentRoutes = require('./routes/documentRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 const { initializeDatabase } = require('./database/initialize');
 
 const app = express();
@@ -24,6 +25,7 @@ app.use('/api/employees', employeeRoutes);
 app.use('/api/departments', departmentRoutes);
 app.use('/api/onboarding', onboardingRoutes);
 app.use('/api/documents', documentRoutes);
+app.use('/api/chat', chatRoutes);
 
 initializeDatabase().then(() => {
   console.log('Database initialized');

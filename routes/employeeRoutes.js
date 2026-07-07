@@ -13,7 +13,7 @@ router.put('/me', authMiddleware, [
   body('email').optional().isEmail(),
   body('phone').optional().trim(),
 ], validateRequest, employeeController.updateMe);
-router.get('/', authMiddleware, roleMiddleware(['admin']), employeeController.list);
+router.get('/', authMiddleware, roleMiddleware(['admin', 'reviewer']), employeeController.list);
 router.get('/:id', authMiddleware, employeeController.getById);
 router.post('/', authMiddleware, roleMiddleware(['admin']), [
   body('firstName').notEmpty(),

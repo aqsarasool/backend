@@ -7,7 +7,7 @@ const roleMiddleware = require('../middleware/roleMiddleware');
 router.get('/tasks', authMiddleware, onboardingController.listTasks);
 router.get('/employees/:employeeId/tasks', authMiddleware, onboardingController.employeeTasks);
 router.post('/tasks/complete', authMiddleware, onboardingController.completeTask);
-router.post('/:employeeId/approve', authMiddleware, roleMiddleware(['admin']), onboardingController.approve);
-router.post('/:employeeId/reject', authMiddleware, roleMiddleware(['admin']), onboardingController.reject);
+router.post('/:employeeId/approve', authMiddleware, roleMiddleware(['admin', 'reviewer']), onboardingController.approve);
+router.post('/:employeeId/reject', authMiddleware, roleMiddleware(['admin', 'reviewer']), onboardingController.reject);
 
 module.exports = router;
